@@ -4,6 +4,7 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+  url      = env("DATABASE_URL")
 }
 
 model Product {
@@ -15,7 +16,6 @@ model Product {
   note      String?
   status    String   @default("active")
   createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
 }
 
 model Sale {
@@ -24,6 +24,5 @@ model Sale {
   quantity    Int
   unitPrice   Float
   totalPrice  Float
-  date        String
-  createdAt   DateTime @default(now())
+  date        DateTime @default(now())
 }
